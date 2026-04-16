@@ -1,0 +1,43 @@
+<wsdl:definitions name="ClaroBonosMultiLineasRuleSetDecisionService" targetNamespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet" xmlns:dstns="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+    <xsd:schema>
+      <xsd:import namespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet" schemaLocation="../XSD/ClaroBonosMultiLineasRuleSet.xsd"/>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ClaroBonosMultiLineasRuleSetSoapFault">
+    <wsdl:part element="dstns:ClaroBonosMultiLineasRuleSetException" name="fault"/>
+  </wsdl:message>
+  <wsdl:message name="ClaroBonosMultiLineasRuleSetRequest">
+    <wsdl:part element="dstns:ClaroBonosMultiLineasRuleSetRequest" name="ClaroBonosMultiLineasRuleSetRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ClaroBonosMultiLineasRuleSetResponse">
+    <wsdl:part element="dstns:ClaroBonosMultiLineasRuleSetResponse" name="ClaroBonosMultiLineasRuleSetResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="ClaroBonosMultiLineasRuleSetDecisionService">
+    <wsdl:operation name="ClaroBonosMultiLineasRuleSet">
+      <wsdl:input message="dstns:ClaroBonosMultiLineasRuleSetRequest" name="ClaroBonosMultiLineasRuleSetRequest"/>
+      <wsdl:output message="dstns:ClaroBonosMultiLineasRuleSetResponse" name="ClaroBonosMultiLineasRuleSetResponse"/>
+      <wsdl:fault message="dstns:ClaroBonosMultiLineasRuleSetSoapFault" name="ClaroBonosMultiLineasRuleSetSoapFault"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ClaroBonosMultiLineasRuleAppClaroBonosMultiLineasRuleSetBinding" type="dstns:ClaroBonosMultiLineasRuleSetDecisionService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ClaroBonosMultiLineasRuleSet">
+      <soap:operation soapAction="ClaroBonosMultiLineasRuleSet" style="document"/>
+      <wsdl:input name="ClaroBonosMultiLineasRuleSetRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ClaroBonosMultiLineasRuleSetResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ClaroBonosMultiLineasRuleSetSoapFault">
+        <soap:fault name="ClaroBonosMultiLineasRuleSetSoapFault" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ClaroBonosMultiLineasRuleSetDecisionService">
+    <wsdl:port binding="dstns:ClaroBonosMultiLineasRuleAppClaroBonosMultiLineasRuleSetBinding" name="ClaroBonosMultiLineasRuleAppClaroBonosMultiLineasRuleSetPort">
+      <soap:address location="http://172.19.112.46:9080/DecisionService/ws/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet/v75"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

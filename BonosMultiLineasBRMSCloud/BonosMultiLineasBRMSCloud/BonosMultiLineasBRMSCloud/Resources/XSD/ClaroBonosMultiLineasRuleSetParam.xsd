@@ -1,0 +1,19 @@
+<xsd:schema targetNamespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet/param"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns:xom1="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet">
+  <xsd:import schemaLocation="ClaroBonosMultiLineasRuleSet.xsd" namespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet"/>
+  <xsd:element name="Solicitud">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="Solicitud" type="xom1:solicitudBonoRequest"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="SolicitudSalida">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="SolicitudSalida" type="xom1:solicitudBonoResponse"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

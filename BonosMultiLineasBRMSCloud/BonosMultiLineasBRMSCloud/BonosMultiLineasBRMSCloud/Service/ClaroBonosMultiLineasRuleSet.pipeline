@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con2="http://www.bea.com/wli/sb/stages/config">
+    <con:coreEntry>
+        <con:binding type="SOAP" isSoap12="false" xsi:type="con:SoapBindingType">
+            <con:wsdl ref="BonosMultiLineasBRMSCloud/BonosMultiLineasBRMSCloud/Resources/WSDL/ClaroBonosMultiLineasRuleSet"/>
+            <con:binding>
+                <con:name>ClaroBonosMultiLineasRuleAppClaroBonosMultiLineasRuleSetBinding</con:name>
+                <con:namespace>http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet</con:namespace>
+            </con:binding>
+        </con:binding>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router>
+        <con:pipeline type="request" name="request-aacb44b.1e170f1c.0.18974a4c2ea.N7cc6">
+            <con:stage id="_StageId-aacb44b.1e170f1c.0.18974a4c2ea.N7cb2" name="setLogger" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                <con:context/>
+                <con:actions>
+                    <con4:assign varName="logger" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config" xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con4="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7cb1</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText>'BonosMultiLineasBRMSCloud'</con2:xqueryText>
+                        </con1:expr>
+                    </con4:assign>
+                </con:actions>
+            </con:stage>
+            <con:stage id="_StageId-aacb44b.1e170f1c.0.18974a4c2ea.N7cad" name="set Utility Vars" xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                <con:context/>
+                <con:actions>
+                    <con1:assign varName="idTransaccion">
+                        <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7cac</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText>if (exists($inbound/ctx:transport/ctx:request/tp:headers/tp:user-header[@name='idTransaccion']/@value)) then
+	data($inbound/ctx:transport/ctx:request/tp:headers/tp:user-header[@name='idTransaccion']/@value)
+else
+	fn:substring(fn-bea:uuid(),1,18)</con2:xqueryText>
+                        </con1:expr>
+                    </con1:assign>
+                </con:actions>
+            </con:stage>
+            <con:stage id="_StageId-N3f579be3.3101001b.0.195cf819498.N7c7f" name="0. Validar flag brms">
+                <con:context/>
+                <con:actions>
+                    <con3:assign varName="FLAG_BRMS" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-N3f579be3.3101001b.0.195cf819498.N7c6a</con2:id>
+                        <con3:expr>
+                            <con2:xqueryText>if (dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "flag.brms", "Value", "") = "0") 
+then dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "flag.brms.inactivo", "Value", "")
+else dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "flag.brms.activo", "Value", "")</con2:xqueryText>
+                        </con3:expr>
+                    </con3:assign>
+                    <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-N3f579be3.N18b89227.0.1965b4c7f15.N7fcd</con2:id>
+                        <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                        <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                        <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                        <con1:expr>
+                            <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>fn:concat('BonosMultiLineasBRMSCloud (SOAP) - Request (body) :',$operation)</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$body</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$logger</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>'INFO'</con2:xqueryText>
+                        </con1:expr>
+                    </con1:javaCallout>
+                </con:actions>
+            </con:stage>
+            <con:stage id="_StageId-N3f579be3.N74bf8de5.0.1963af9e58c.N7f54" name="BRM Actual" errorHandler="error-N3f579be3.1e7e7924.0.1963eee7c25.N7f36">
+                <con:context>
+                    <con2:userNsDecl prefix="clar" namespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet"/>
+                </con:context>
+                <con:actions>
+                    <con3:ifThenElse xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-N3f579be3.N74bf8de5.0.1963af9e58c.N7ebd</con2:id>
+                        <con3:case id="_BranchId-N3f579be3.N74bf8de5.0.1963af9e58c.N7ebc">
+                            <con3:condition>
+                                <con2:xqueryText>$FLAG_BRMS = dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "flag.brms.inactivo", "Value", "")</con2:xqueryText>
+                            </con3:condition>
+                            <con3:actions>
+                                <con3:wsCallout>
+                                    <con2:id>_ActionId-N3f579be3.N74bf8de5.0.1963af9e58c.N7f45</con2:id>
+                                    <con3:service ref="CON_BonosMultiLineasBRMSDecision/CON_BonosMultiLineasBRMSDecision/Service/ClaroBonosMultiLineasRuleSet" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                    <con3:operation>ClaroBonosMultiLineasRuleSet</con3:operation>
+                                    <con3:request>
+                                        <con3:body wrapped="false">request_body</con3:body>
+                                    </con3:request>
+                                    <con3:response>
+                                        <con3:body wrapped="false">response_body</con3:body>
+                                    </con3:response>
+                                    <con3:requestTransform>
+                                        <con3:assign varName="request_body">
+                                            <con2:id>_ActionId-N3f579be3.N74bf8de5.0.1963af9e58c.N7f51</con2:id>
+                                            <con3:expr>
+                                                <con2:xqueryText>$body/clar:ClaroBonosMultiLineasRuleSetRequest</con2:xqueryText>
+                                            </con3:expr>
+                                        </con3:assign>
+                                        <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                                            <con2:id>_ActionId-N3f579be3.1e7e7924.0.1963eee7c25.N7f9c</con2:id>
+                                            <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                                            <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                                            <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                                            <con1:expr>
+                                                <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>fn:concat('ClaroBonosMultiLineasRuleApp - Request (body Service Callout) :',$operation)</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$request_body</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$logger</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>'INFO'</con2:xqueryText>
+                                            </con1:expr>
+                                        </con1:javaCallout>
+                                    </con3:requestTransform>
+                                    <con3:responseTransform>
+                                        <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                                            <con2:id>_ActionId-N3f579be3.1e7e7924.0.1963eee7c25.N7f68</con2:id>
+                                            <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                                            <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                                            <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                                            <con1:expr>
+                                                <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>fn:concat('ClaroBonosMultiLineasRuleApp - Response (body Service Callout) :',$operation)</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$response_body</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$logger</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>'INFO'</con2:xqueryText>
+                                            </con1:expr>
+                                        </con1:javaCallout>
+                                    </con3:responseTransform>
+                                </con3:wsCallout>
+                            </con3:actions>
+                        </con3:case>
+                        <con3:default/>
+                    </con3:ifThenElse>
+                </con:actions>
+            </con:stage>
+            <con:stage id="_StageId-N3f579be3.24d7cb69.0.195aadec48a.N7ca2" name="1. Obtener credenciales" errorHandler="error-N3f579be3.24d7cb69.0.195aadec48a.N7c34">
+                <con:context>
+                    <con2:userNsDecl prefix="clar" namespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet"/>
+                </con:context>
+                <con:actions>
+                    <con3:ifThenElse xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-N3f579be3.3101001b.0.195cf819498.N7bb2</con2:id>
+                        <con3:case id="_BranchId-N3f579be3.3101001b.0.195cf819498.N7bb1">
+                            <con3:condition>
+                                <con2:xqueryText>$FLAG_BRMS = dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "flag.brms.activo", "Value", "")</con2:xqueryText>
+                            </con3:condition>
+                            <con3:actions>
+                                <con3:wsCallout>
+                                    <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7c6e</con2:id>
+                                    <con3:service ref="CON_SW_ConsultaClaves/CON_SW_ConsultaClaves/Service/ConsultaClaves" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                    <con3:operation>desencriptar</con3:operation>
+                                    <con3:request>
+                                        <con3:body wrapped="false">requestConsultaClaves</con3:body>
+                                    </con3:request>
+                                    <con3:response>
+                                        <con3:body wrapped="false">responseConsultaClaves</con3:body>
+                                    </con3:response>
+                                    <con3:requestTransform>
+                                        <con3:assign varName="requestConsultaClaves">
+                                            <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bfc</con2:id>
+                                            <con3:expr>
+                                                <con2:xqueryTransform>
+                                                    <con2:resource ref="BonosMultiLineasBRMSCloud/BonosMultiLineasBRMSCloud/Resources/XQueries/IN_ConsultaClaves"/>
+                                                    <con2:param name="codigoAplicacion">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "codigoAplicacion", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="idTransaccion">
+                                                        <con2:path>$idTransaccion</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="ipAplicacion">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "ipAplicacion", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="claveEncriptado">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "claveEncriptado", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="usuarioAplicacionEncriptado">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "usuarioAplicacionEncriptado", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="usrAplicacion">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "usuarioAplicacion", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                </con2:xqueryTransform>
+                                            </con3:expr>
+                                        </con3:assign>
+                                        <con3:assign varName="requestConsultaClavesEncriptadoLog">
+                                            <con2:id>_ActionId-N3f579be3.16ccf16a.0.195b91e19fa.N7ff8</con2:id>
+                                            <con3:expr>
+                                                <con2:xqueryTransform>
+                                                    <con2:resource ref="BonosMultiLineasBRMSCloud/BonosMultiLineasBRMSCloud/Resources/XQueries/IN_ConsultaClaves"/>
+                                                    <con2:param name="codigoAplicacion">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "codigoAplicacion", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="idTransaccion">
+                                                        <con2:path>$idTransaccion</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="ipAplicacion">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "ipAplicacion", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="claveEncriptado">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "caracteres.ocultos", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="usuarioAplicacionEncriptado">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "caracteres.ocultos", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                    <con2:param name="usrAplicacion">
+                                                        <con2:path>dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "usuarioAplicacion", "Value", "")</con2:path>
+                                                    </con2:param>
+                                                </con2:xqueryTransform>
+                                            </con3:expr>
+                                        </con3:assign>
+                                        <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                                            <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bbc</con2:id>
+                                            <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                                            <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                                            <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                                            <con1:expr>
+                                                <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>fn:concat('ConsultaClaves - Request (body Service Callout) :',$operation)</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$requestConsultaClavesEncriptadoLog</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$logger</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>'INFO'</con2:xqueryText>
+                                            </con1:expr>
+                                        </con1:javaCallout>
+                                    </con3:requestTransform>
+                                    <con3:responseTransform>
+                                        <con3:ifThenElse>
+                                            <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7c67</con2:id>
+                                            <con3:case id="_BranchId-N3f579be3.24d7cb69.0.195aadec48a.N7c66">
+                                                <con3:condition>
+                                                    <con2:xqueryText>$responseConsultaClaves/*:codigoResultado/text() = '0'</con2:xqueryText>
+                                                </con3:condition>
+                                                <con3:actions>
+                                                    <con3:javaCallout varName="credencialesBase64">
+                                                        <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bf9</con2:id>
+                                                        <con3:archive ref="SB_COMUN/utilitarios/jar/Base64Encoder"/>
+                                                        <con3:className>pe.com.claro.validaciondeudarulescloud.Base64Encoder</con3:className>
+                                                        <con3:method>public static java.lang.String encode(java.lang.String)</con3:method>
+                                                        <con3:expr>
+                                                            <con2:xqueryText>fn:concat($responseConsultaClaves/*:usuarioAplicacion/text(), ':', $responseConsultaClaves/*:clave/text())</con2:xqueryText>
+                                                        </con3:expr>
+                                                        <con3:return-param-as-ref>false</con3:return-param-as-ref>
+                                                    </con3:javaCallout>
+                                                    <con3:assign varName="authorizationBase64">
+                                                        <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bf6</con2:id>
+                                                        <con3:expr>
+                                                            <con2:xqueryText>fn:replace(dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "authorization", "Value", ""),
+ dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "valor.reemplazar", "Value", ""), 
+ $credencialesBase64)</con2:xqueryText>
+                                                        </con3:expr>
+                                                    </con3:assign>
+                                                </con3:actions>
+                                            </con3:case>
+                                            <con3:default>
+                                                <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                                                    <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bbf</con2:id>
+                                                    <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                                                    <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                                                    <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>fn:concat('ConsultaClaves - Response (body Service Callout) :',$operation)</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>$responseConsultaClaves</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>$logger</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>'INFO'</con2:xqueryText>
+                                                    </con1:expr>
+                                                </con1:javaCallout>
+                                                <con3:replace varName="body" contents-only="true">
+                                                    <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bb9</con2:id>
+                                                    <con3:location>
+                                                        <con2:xpathText>.</con2:xpathText>
+                                                    </con3:location>
+                                                    <con3:expr>
+                                                        <con2:xqueryTransform>
+                                                            <con2:resource ref="BonosMultiLineasBRMSCloud/BonosMultiLineasBRMSCloud/Resources/XQueries/ERR_ClaroBonosMultiLineasRuleSet"/>
+                                                            <con2:param name="mensajeRespuesta">
+                                                                <con2:path>fn:replace(dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "idf1.mensaje", "Value", ""),
+ 'DETALLE', $responseConsultaClaves/*:mensajeResultado/text())</con2:path>
+                                                            </con2:param>
+                                                        </con2:xqueryTransform>
+                                                    </con3:expr>
+                                                </con3:replace>
+                                                <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                                                    <con2:id>_ActionId-N3f579be3.N18b89227.0.1965b4c7f15.N7efd</con2:id>
+                                                    <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                                                    <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                                                    <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>fn:concat('BonosMultiLineasBRMSCloud (SOAP) - Response (body) :',$operation)</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>$body</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>$logger</con2:xqueryText>
+                                                    </con1:expr>
+                                                    <con1:expr>
+                                                        <con2:xqueryText>'INFO'</con2:xqueryText>
+                                                    </con1:expr>
+                                                </con1:javaCallout>
+                                                <con2:reply>
+                                                    <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bf3</con2:id>
+                                                </con2:reply>
+                                            </con3:default>
+                                        </con3:ifThenElse>
+                                    </con3:responseTransform>
+                                </con3:wsCallout>
+                            </con3:actions>
+                        </con3:case>
+                        <con3:default/>
+                    </con3:ifThenElse>
+                </con:actions>
+            </con:stage>
+            <con:stage id="_StageId-aacb44b.1e170f1c.0.18974a4c2ea.N7c75" name="ClaroBonosMultiLineasRuleApp" errorHandler="error-aacb44b.1e170f1c.0.18974a4c2ea.N7c70" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                <con:context>
+                    <con2:userNsDecl prefix="clar1" namespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet"/>
+                    <con2:userNsDecl prefix="clar" namespace="http://www.ibm.com/rules/decisionservice/ClaroEvalClienteApp/ClaroEvalClientesReglas"/>
+                </con:context>
+                <con:actions>
+                    <con3:ifThenElse>
+                        <con2:id>_ActionId-N3f579be3.3101001b.0.195cf819498.N7baa</con2:id>
+                        <con3:case id="_BranchId-N3f579be3.3101001b.0.195cf819498.N7ba9">
+                            <con3:condition>
+                                <con2:xqueryText>$FLAG_BRMS = dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "flag.brms.activo", "Value", "")</con2:xqueryText>
+                            </con3:condition>
+                            <con3:actions>
+                                <con3:wsCallout>
+                                    <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7c74</con2:id>
+                                    <con3:service ref="CON_BonosMultiLineasBRMS/CON_BonosMultiLineasBRMS/Service/ClaroBonosMultiLineasRuleSet" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                    <con3:operation>ClaroBonosMultiLineasRuleSet</con3:operation>
+                                    <con3:request>
+                                        <con3:body wrapped="false">request_body</con3:body>
+                                    </con3:request>
+                                    <con3:response>
+                                        <con3:body wrapped="false">response_body</con3:body>
+                                    </con3:response>
+                                    <con3:requestTransform>
+                                        <con3:transport-headers>
+                                            <con2:id>_ActionId-N3f579be3.N79293d9b.0.195aebd7e3d.N7d50</con2:id>
+                                            <con3:header-set>outbound-request</con3:header-set>
+                                            <con3:header value="expression" name="Authorization">
+                                                <con2:xqueryText>$authorizationBase64</con2:xqueryText>
+                                            </con3:header>
+                                        </con3:transport-headers>
+                                        <con3:assign varName="request_body">
+                                            <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7c73</con2:id>
+                                            <con3:expr>
+                                                <con2:xqueryTransform>
+                                                    <con2:resource ref="BonosMultiLineasBRMSCloud/BonosMultiLineasBRMSCloud/Resources/XQueries/IN_ClaroBonosMultiLineasBRMSCloudSoap"/>
+                                                    <con2:param name="inXml">
+                                                        <con2:path>$body/clar1:ClaroBonosMultiLineasRuleSetRequest</con2:path>
+                                                    </con2:param>
+                                                </con2:xqueryTransform>
+                                            </con3:expr>
+                                        </con3:assign>
+                                        <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                                            <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7c72</con2:id>
+                                            <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                                            <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                                            <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                                            <con1:expr>
+                                                <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>fn:concat('ClaroBonosMultiLineasRuleApp - Request (body Service Callout) :',$operation)</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$request_body</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$logger</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>'INFO'</con2:xqueryText>
+                                            </con1:expr>
+                                        </con1:javaCallout>
+                                    </con3:requestTransform>
+                                    <con3:responseTransform>
+                                        <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                                            <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7c71</con2:id>
+                                            <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                                            <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                                            <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                                            <con1:expr>
+                                                <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>fn:concat('ClaroBonosMultiLineasRuleApp - Response (body Service Callout) :',$operation)</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$response_body</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>$logger</con2:xqueryText>
+                                            </con1:expr>
+                                            <con1:expr>
+                                                <con2:xqueryText>'INFO'</con2:xqueryText>
+                                            </con1:expr>
+                                        </con1:javaCallout>
+                                    </con3:responseTransform>
+                                </con3:wsCallout>
+                            </con3:actions>
+                        </con3:case>
+                        <con3:default/>
+                    </con3:ifThenElse>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-aacb44b.1e170f1c.0.18974a4c2ea.N7cc5">
+            <con:stage id="_StageId-aacb44b.1e170f1c.0.18974a4c2ea.N7c6a" name="response" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                <con:context>
+                    <con2:userNsDecl prefix="clar1" namespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet"/>
+                    <con2:userNsDecl prefix="clar" namespace="http://www.ibm.com/rules/decisionservice/ClaroEvalClienteApp/ClaroEvalClientesReglas"/>
+                </con:context>
+                <con:actions>
+                    <con3:ifThenElse>
+                        <con2:id>_ActionId-N3f579be3.N74bf8de5.0.1963af9e58c.N7f5d</con2:id>
+                        <con3:case id="_BranchId-N3f579be3.N74bf8de5.0.1963af9e58c.N7f5c">
+                            <con3:condition>
+                                <con2:xqueryText>$FLAG_BRMS = dvm:lookup("UT_DVM/Resources/DVM/DVM_BonosMultiLineasBRMSCloud", "Key", "flag.brms.inactivo", "Value", "")</con2:xqueryText>
+                            </con3:condition>
+                            <con3:actions>
+                                <con3:replace varName="body" contents-only="true">
+                                    <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7c69</con2:id>
+                                    <con3:expr>
+                                        <con2:xqueryTransform>
+                                            <con2:resource ref="BonosMultiLineasBRMSCloud/BonosMultiLineasBRMSCloud/Resources/XQueries/OUT_ClaroBonosMultiLineasBRMSActualSoap"/>
+                                            <con2:param name="outXml">
+                                                <con2:path>$response_body</con2:path>
+                                            </con2:param>
+                                        </con2:xqueryTransform>
+                                    </con3:expr>
+                                </con3:replace>
+                            </con3:actions>
+                        </con3:case>
+                        <con3:default>
+                            <con3:replace varName="body" contents-only="true">
+                                <con2:id>_ActionId-N3f579be3.N74bf8de5.0.1963af9e58c.N7f58</con2:id>
+                                <con3:expr>
+                                    <con2:xqueryTransform>
+                                        <con2:resource ref="BonosMultiLineasBRMSCloud/BonosMultiLineasBRMSCloud/Resources/XQueries/OUT_ClaroBonosMultiLineasBRMSCloudSoap"/>
+                                        <con2:param name="outXml">
+                                            <con2:path>$response_body</con2:path>
+                                        </con2:param>
+                                    </con2:xqueryTransform>
+                                </con3:expr>
+                            </con3:replace>
+                        </con3:default>
+                    </con3:ifThenElse>
+                    <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-N3f579be3.N18b89227.0.1965b4c7f15.N7f99</con2:id>
+                        <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                        <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                        <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                        <con1:expr>
+                            <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>fn:concat('BonosMultiLineasBRMSCloud (SOAP) - Response (body) :',$operation)</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$body</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$logger</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>'INFO'</con2:xqueryText>
+                        </con1:expr>
+                    </con1:javaCallout>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="error" name="error-aacb44b.1e170f1c.0.18974a4c2ea.N7c70" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+            <con:stage id="_StageId-aacb44b.1e170f1c.0.18974a4c2ea.N7c6f" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-aacb44b.1e170f1c.0.18974a4c2ea.N7c6e</con2:id>
+                        <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                        <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                        <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                        <con1:expr>
+                            <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>fn:concat($Service,' - fault - BS ',$operation)</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$fault</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$logger</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>'ERROR'</con2:xqueryText>
+                        </con1:expr>
+                    </con1:javaCallout>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="error" name="error-N3f579be3.24d7cb69.0.195aadec48a.N7c34">
+            <con:stage id="_StageId-N3f579be3.24d7cb69.0.195aadec48a.N7c33" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-N3f579be3.24d7cb69.0.195aadec48a.N7bff</con2:id>
+                        <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                        <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                        <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                        <con1:expr>
+                            <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>fn:concat($Service,' - fault - BS ',$operation)</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$fault</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$logger</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>'ERROR'</con2:xqueryText>
+                        </con1:expr>
+                    </con1:javaCallout>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="error" name="error-N3f579be3.1e7e7924.0.1963eee7c25.N7f36">
+            <con:stage id="_StageId-N3f579be3.1e7e7924.0.1963eee7c25.N7f35" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con1:javaCallout xmlns:con3="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id>_ActionId-N3f579be3.1e7e7924.0.1963eee7c25.N7f01</con2:id>
+                        <con1:archive ref="SB_COMUN/utilitarios/jar/osb-logger"/>
+                        <con1:className>pe.com.claro.logging.OSBLogManager</con1:className>
+                        <con1:method>public static void writeLog(java.lang.String, java.lang.String, org.apache.xmlbeans.XmlObject, java.lang.String, java.lang.String)</con1:method>
+                        <con1:expr>
+                            <con2:xqueryText>$idTransaccion</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>fn:concat($Service,' - fault - BS ',$operation)</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$fault</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>$logger</con2:xqueryText>
+                        </con1:expr>
+                        <con1:expr>
+                            <con2:xqueryText>'ERROR'</con2:xqueryText>
+                        </con1:expr>
+                    </con1:javaCallout>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:flow>
+            <con:branch-node type="operation" id="_FlowId-aacb47e.c324140.0.1870ae7cd5c.N7ded" name="BranchNode1">
+                <con:context/>
+                <con:branch-table>
+                    <con:branch name="ClaroBonosMultiLineasRuleSet">
+                        <con:operator>equals</con:operator>
+                        <con:value/>
+                        <con:flow>
+                            <con:pipeline-node name="PipelinePairNode1">
+                                <con:request>request-aacb44b.1e170f1c.0.18974a4c2ea.N7cc6</con:request>
+                                <con:response>response-aacb44b.1e170f1c.0.18974a4c2ea.N7cc5</con:response>
+                            </con:pipeline-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:default-branch>
+                        <con:flow/>
+                    </con:default-branch>
+                </con:branch-table>
+            </con:branch-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

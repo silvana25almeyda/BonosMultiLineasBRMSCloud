@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd" xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>BonosMultiLineasBRMSCloud</groupId>
+    <artifactId>BonosMultiLineasBRMSCloud</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>System</module>
+        <module>CON_BonosMultiLineasBRMS</module>
+        <module>BonosMultiLineasBRMSCloud</module>
+        <module>SB_COMUN</module>
+        <module>CON_SW_ConsultaClaves</module>
+        <module>UT_DVM</module>
+        <module>CON_BonosMultiLineasBRMSDecision</module>
+    </modules>
+
+</project>

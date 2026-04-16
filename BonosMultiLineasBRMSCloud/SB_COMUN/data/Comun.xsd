@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="windows-1252" ?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://claro.com.pe/xsd/comun"
+            targetNamespace="http://claro.com.pe/xsd/comun" elementFormDefault="qualified">
+  <xsd:complexType name="AuditType">
+    <xsd:sequence>
+      <xsd:element name="idTransaccion" type="xsd:string"></xsd:element>
+      <xsd:element name="ipApplicacion" type="xsd:string"></xsd:element>
+      <xsd:element name="nombreAplicacion" type="xsd:string"></xsd:element>
+      <xsd:element name="usuarioAplicacion" type="xsd:string"></xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AuditResponseType">
+    <xsd:sequence>
+      <xsd:element name="idTransaccion" type="xsd:string"></xsd:element>
+      <xsd:element name="codigoRespuesta" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation>                  
+                  [se poblará con el error del servicio invocado o con el error arrojado por OSB]
+                  </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="mensajeRespuesta" type="xsd:string"></xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  
+    <xsd:complexType name="ParametrosType">
+    <xsd:sequence>
+      <xsd:element name="objetoOpcional" maxOccurs="unbounded" minOccurs="0" type="Parameters"></xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="Parameters">
+    <xsd:sequence>
+      <xsd:element name="campo" type="xsd:string"></xsd:element>
+      <xsd:element name="valor" type="xsd:string"></xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  
+  <xsd:complexType name="Bapiret2Bean">
+    <xsd:sequence>
+      <xsd:element name="type" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="id" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="number" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="message" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="logNo" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="logMsgNo" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="messageV1" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="messageV2" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="messageV3" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="messageV4" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="parameter" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="row" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="field" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+      <xsd:element name="system" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

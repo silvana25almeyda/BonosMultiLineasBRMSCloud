@@ -1,0 +1,310 @@
+<xs:schema targetNamespace="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet/param"
+           version="1.0"
+           xmlns:param="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet/param"
+           xmlns:tns="http://www.ibm.com/rules/decisionservice/ClaroBonosMultiLineasRuleApp/ClaroBonosMultiLineasRuleSet/param"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <xs:complexType name="solicitudBonoResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="bonosLineas" nillable="true" type="tns:bonosLineaResponse"/>
+      <xs:element name="contadorFija" type="xs:int"/>
+      <xs:element name="contadorMovil" type="xs:int"/>
+      <xs:element minOccurs="0" name="etiquetaDeEvalFullClaro" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="listaError" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="statusTransaccion" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="bonosLineaResponse">
+    <xs:sequence>
+      <xs:element name="aplicaFullClaro" type="xs:boolean"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="filtrosAplicados" nillable="true" type="xs:string"/>
+      <xs:element minOccurs="0" name="idSga" type="xs:string"/>
+      <xs:element minOccurs="0" name="lineaCombo" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="listaBundles" nillable="true" type="tns:bundle"/>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+      <xs:element minOccurs="0" name="POVelocidadBase" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoTecnologia" type="xs:string"/>
+      <xs:element minOccurs="0" name="velocidad" type="xs:int"/>
+      <xs:element minOccurs="0" name="velocidadSga" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="bundle">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="accionEjecutar" type="tns:accionEjecutar"/>
+      <xs:element minOccurs="0" name="bonoDesc" type="xs:string"/>
+      <xs:element name="bonoID" type="xs:int"/>
+      <xs:element minOccurs="0" name="categoriaBono" type="xs:string"/>
+      <xs:element minOccurs="0" name="codExclusion" type="xs:string"/>
+      <xs:element minOccurs="0" name="descTipoBonoRetencion" type="xs:string"/>
+      <xs:element minOccurs="0" name="descuento" type="xs:double"/>
+      <xs:element minOccurs="0" name="estadoBono" type="xs:string"/>
+      <xs:element minOccurs="0" name="estadoProgramacion" type="tns:estadoProgramacion"/>
+      <xs:element minOccurs="0" name="fechaFin" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fechaInicio" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fechaNuevaFin" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="grupoBono" type="xs:string"/>
+      <xs:element minOccurs="0" name="id" type="xs:string"/>
+      <xs:element minOccurs="0" name="idSga" type="xs:string"/>
+      <xs:element minOccurs="0" name="name" type="xs:string"/>
+      <xs:element minOccurs="0" name="observacion" type="xs:string"/>
+      <xs:element minOccurs="0" name="PO" type="xs:string"/>
+      <xs:element minOccurs="0" name="POServAdicional" type="xs:string"/>
+      <xs:element name="periodo" type="xs:int"/>
+      <xs:element minOccurs="0" name="plataforma" type="xs:string"/>
+      <xs:element name="prioridad" type="xs:int"/>
+      <xs:element minOccurs="0" name="tipoDescuento" type="xs:string"/>
+      <xs:element name="velocidad" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="solicitudBonoRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="cliente" type="tns:cliente"/>
+      <xs:element minOccurs="0" name="equipo" type="tns:equipo"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="lineas" nillable="true" type="tns:linea"/>
+      <xs:element minOccurs="0" name="operacion" type="tns:operacion"/>
+      <xs:element minOccurs="0" name="otros" type="tns:otros"/>
+      <xs:element minOccurs="0" name="traficoLinea" type="tns:traficoLinea"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="cliente">
+    <xs:sequence>
+      <xs:element name="antiguedadCliente" type="xs:int"/>
+      <xs:element minOccurs="0" name="billingAccount" type="xs:string"/>
+      <xs:element name="candidatoFullClaro" type="xs:boolean"/>
+      <xs:element name="cantLineaNewDia" type="xs:int"/>
+      <xs:element name="cargoFijoInicial" type="xs:double"/>
+      <xs:element minOccurs="0" name="cicloFact" type="xs:string"/>
+      <xs:element name="clienteFullClaro" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="codDeptCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="codDeptFac" type="xs:string"/>
+      <xs:element minOccurs="0" name="codDistCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="codDistFac" type="xs:string"/>
+      <xs:element minOccurs="0" name="codProvCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="codProvFac" type="xs:string"/>
+      <xs:element minOccurs="0" name="codigoCuentaFact" type="xs:string"/>
+      <xs:element name="comportamientoPago" type="xs:int"/>
+      <xs:element minOccurs="0" name="contractId" type="xs:string"/>
+      <xs:element minOccurs="0" name="customerIdBSCS" type="xs:string"/>
+      <xs:element minOccurs="0" name="customerIdExt" type="xs:string"/>
+      <xs:element name="customerIdInt" type="xs:int"/>
+      <xs:element name="descuentoCF" type="xs:boolean"/>
+      <xs:element name="deudaVencida" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="email" type="xs:string"/>
+      <xs:element minOccurs="0" name="estadoCliente" type="xs:string"/>
+      <xs:element name="existeCliente" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="fecAltaCliente" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fecCreaSolicitud" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fecNacimiento" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fecTransaccion" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fechaBonoLA" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="genero" type="xs:string"/>
+      <xs:element name="limiteCreditoDisponible" type="xs:double"/>
+      <xs:element minOccurs="0" name="nomDeptCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="nomDeptFac" type="xs:string"/>
+      <xs:element minOccurs="0" name="nomDistCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="nomDistFac" type="xs:string"/>
+      <xs:element minOccurs="0" name="nomProvCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="nomProvFac" type="xs:string"/>
+      <xs:element minOccurs="0" name="numeroDocumento" type="xs:string"/>
+      <xs:element minOccurs="0" name="operacionPrincipal" type="xs:string"/>
+      <xs:element name="pagoPuntual" type="xs:boolean"/>
+      <xs:element name="riesgoPortacion" type="xs:boolean"/>
+      <xs:element name="scoreInterconex" type="xs:double"/>
+      <xs:element name="scorePropencionBaja" type="xs:double"/>
+      <xs:element minOccurs="0" name="segmentoCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoDocumento" type="xs:string"/>
+      <xs:element minOccurs="0" name="titular" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="equipo">
+    <xs:sequence>
+      <xs:element name="cuotasEquipo" type="xs:int"/>
+      <xs:element name="empresaAfiliada" type="xs:double"/>
+      <xs:element minOccurs="0" name="marcaEquipo" type="xs:string"/>
+      <xs:element minOccurs="0" name="modeloEquipo" type="xs:string"/>
+      <xs:element name="precioVentaEquipoFin" type="xs:double"/>
+      <xs:element name="precioVentaEquipoInicio" type="xs:double"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="linea">
+    <xs:sequence>
+      <xs:element name="antiguedadLinea" type="xs:double"/>
+      <xs:element name="aplicaFullClaro" type="xs:boolean"/>
+      <xs:element name="aplicableParaDesc" type="xs:boolean"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="bonos" nillable="true" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="bundles" nillable="true" type="tns:bundle"/>
+      <xs:element minOccurs="0" name="campania" type="xs:string"/>
+      <xs:element name="cantidadPortadoras" type="xs:int"/>
+      <xs:element name="cargoFijoLineaBaseOld" type="xs:double"/>
+      <xs:element name="cargoFijoPlanDestino" type="xs:double"/>
+      <xs:element name="cargoFijoPlanOrigen" type="xs:double"/>
+      <xs:element minOccurs="0" name="casoEspecial" type="xs:string"/>
+      <xs:element name="cicloFact" type="xs:int"/>
+      <xs:element minOccurs="0" name="codigoCampania" type="xs:string"/>
+      <xs:element minOccurs="0" name="DOCSIS" type="xs:string"/>
+      <xs:element minOccurs="0" name="descripcionTipoBono" type="xs:string"/>
+      <xs:element name="descuentoCF" type="xs:boolean"/>
+      <xs:element name="duplicaTusMegas" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="estadoLinea" type="xs:string"/>
+      <xs:element minOccurs="0" name="fecInicioContrato" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fechaActivacion" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="finCampania" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="idTipoBono" type="xs:string"/>
+      <xs:element minOccurs="0" name="inicioCampania" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="linea" type="xs:string"/>
+      <xs:element minOccurs="0" name="lineaCombo" type="xs:string"/>
+      <xs:element name="minimoLinea" type="xs:int"/>
+      <xs:element minOccurs="0" name="modalidadPago" type="xs:string"/>
+      <xs:element minOccurs="0" name="nombre" type="xs:string"/>
+      <xs:element minOccurs="0" name="operacionOrigen" type="xs:string"/>
+      <xs:element minOccurs="0" name="POVelocidadBase" type="xs:string"/>
+      <xs:element minOccurs="0" name="planBase" type="xs:string"/>
+      <xs:element minOccurs="0" name="planFinal" type="xs:string"/>
+      <xs:element minOccurs="0" name="planServicio" type="xs:string"/>
+      <xs:element minOccurs="0" name="plataforma" type="xs:string"/>
+      <xs:element name="plazoContrato" type="xs:double"/>
+      <xs:element minOccurs="0" name="poFamilia" type="xs:string"/>
+      <xs:element minOccurs="0" name="poIdDestino" type="xs:string"/>
+      <xs:element minOccurs="0" name="poIdOrigen" type="xs:string"/>
+      <xs:element minOccurs="0" name="poNameDestino" type="xs:string"/>
+      <xs:element minOccurs="0" name="poNameOrigen" type="xs:string"/>
+      <xs:element minOccurs="0" name="productoFijoAContrar" type="xs:string"/>
+      <xs:element minOccurs="0" name="servicioAdicional" type="tns:servicioAdicional"/>
+      <xs:element minOccurs="0" name="servicioBanda" type="xs:string"/>
+      <xs:element minOccurs="0" name="tienda" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoOperacion" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoProducto" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoSuscripcion" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipoTecnologia" type="xs:string"/>
+      <xs:element minOccurs="0" name="tope" type="xs:string"/>
+      <xs:element minOccurs="0" name="variableRecarga" type="xs:string"/>
+      <xs:element name="vigenciaPlan" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="servicioAdicional">
+    <xs:sequence>
+      <xs:element name="aplicableParaBono" type="xs:boolean"/>
+      <xs:element name="cfServ" type="xs:double"/>
+      <xs:element minOccurs="0" name="descServ" type="xs:string"/>
+      <xs:element minOccurs="0" name="estado" type="xs:string"/>
+      <xs:element minOccurs="0" name="idServ" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="operacion">
+    <xs:sequence>
+      <xs:element name="antiguedadTipificacion" type="xs:int"/>
+      <xs:element minOccurs="0" name="canal" type="xs:string"/>
+      <xs:element minOccurs="0" name="codDeptPv" type="xs:string"/>
+      <xs:element minOccurs="0" name="codDistPv" type="xs:string"/>
+      <xs:element minOccurs="0" name="codDrovPv" type="xs:string"/>
+      <xs:element minOccurs="0" name="codigoTipificacion" type="xs:string"/>
+      <xs:element minOccurs="0" name="entidad" type="xs:string"/>
+      <xs:element minOccurs="0" name="fecTransaccion" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="fechaVenta" type="xs:dateTime"/>
+      <xs:element minOccurs="0" name="modalidadVenta" type="xs:string"/>
+      <xs:element name="montoRecarga" type="xs:double"/>
+      <xs:element minOccurs="0" name="nomDeptPv" type="xs:string"/>
+      <xs:element minOccurs="0" name="nomDistPv" type="xs:string"/>
+      <xs:element minOccurs="0" name="nomProvPv" type="xs:string"/>
+      <xs:element minOccurs="0" name="PDV" type="xs:string"/>
+      <xs:element minOccurs="0" name="pdvSinSistema" type="xs:string"/>
+      <xs:element minOccurs="0" name="shoppingCartId" type="xs:string"/>
+      <xs:element minOccurs="0" name="sistema" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipificacion" type="xs:string"/>
+      <xs:element minOccurs="0" name="tipo" type="tns:tipoOperacion"/>
+      <xs:element minOccurs="0" name="tipoDeEntrega" type="xs:string"/>
+      <xs:element minOccurs="0" name="transaccion" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="otros">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="duplicaTusMegas" type="xs:string"/>
+      <xs:element minOccurs="0" name="flgCondPago" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="listaServiciosAdicionales" nillable="true"
+                  type="xs:string"/>
+      <xs:element minOccurs="0" name="modalidadVenta" type="xs:string"/>
+      <xs:element minOccurs="0" name="poID" type="xs:string"/>
+      <xs:element minOccurs="0" name="vigencia" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="traficoLinea">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="autosaturado" type="xs:string"/>
+      <xs:element minOccurs="0" name="centroPobladoConsumoCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="departamentoConsumoCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="distritoConsumoCliente" type="xs:string"/>
+      <xs:element minOccurs="0" name="provinciaConsumoCliente" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="accionEjecutar">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MANTENER"/>
+      <xs:enumeration value="AMPLIAR"/>
+      <xs:enumeration value="DESACTIVAR"/>
+      <xs:enumeration value="EXCLUIR"/>
+      <xs:enumeration value="ACTIVAR"/>
+      <xs:enumeration value="NINGUNO"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="estadoProgramacion">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="VIGENTE"/>
+      <xs:enumeration value="NUEVO"/>
+      <xs:enumeration value="NINGUNO"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tipoOperacion">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ALTAPOST"/>
+      <xs:enumeration value="PORTIN"/>
+      <xs:enumeration value="CAMBIODEPLAN"/>
+      <xs:enumeration value="RENOVACIÓN"/>
+      <xs:enumeration value="MIGRACION"/>
+      <xs:enumeration value="MULTILINEAS"/>
+      <xs:enumeration value="FULLCLARO"/>
+      <xs:enumeration value="DUPLICACION"/>
+      <xs:enumeration value="MULTILINEAS_DESC_COMBO"/>
+      <xs:enumeration value="NINGUNO"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Request">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element form="qualified" maxOccurs="1" minOccurs="0" name="DecisionID" type="xs:string"/>
+        <xs:element ref="param:Solicitud"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Response">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element form="qualified" name="DecisionID" type="xs:string"/>
+        <xs:element ref="param:SolicitudSalida"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ClaroBonosMultiLineasRuleSetException">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element form="qualified" maxOccurs="1" minOccurs="1" name="exception" nillable="false" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!--- -->
+  <xs:element name="SolicitudSalida" type="param:solicitudBonoResponse"/>
+  <xs:element name="Solicitud" type="param:solicitudBonoRequest"/>
+  <!---
+  <xs:element name="SolicitudSalida">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="SolicitudSalida" type="param:solicitudBonoResponse"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Solicitud">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Solicitud" type="param:solicitudBonoRequest"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element> -->
+</xs:schema>
